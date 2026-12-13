@@ -725,3 +725,38 @@ background:linear-gradient(180deg,
   height:auto;width:auto;max-height:360px;max-width:100%;border-radius:2px;cursor:zoom-in;
   box-shadow:0 18px 40px -14px rgba(0,0,0,.6),0 0 0 1px rgba(250,246,239,.16);
 }
+
+/* ==================================================================
+   Diapositive d'accueil « Bienvenue » : photographie de la cour
+   La photo couvre le cadre ; un voile marine à gauche porte le texte.
+   Des 900 px : photo au-dessus, texte dessous, rien ne se recouvre.
+   ================================================================== */
+.hero-slide.slide-cour .sc-photo{position:absolute;inset:0;z-index:0;display:block;}
+.slide-cour .sc-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 22%;}
+.hero.slide-cour::before{
+  z-index:1;
+  background:linear-gradient(90deg,rgba(21,34,56,.97) 0%,rgba(21,34,56,.94) 30%,rgba(21,34,56,.78) 42%,rgba(21,34,56,.28) 52%,rgba(21,34,56,0) 58%);
+}
+.slide-cour .sc-titre{font-size:41px;letter-spacing:-.02em;line-height:1.12;color:var(--cream);max-width:520px;margin-bottom:20px;}
+.slide-cour .sc-titre em{display:block;font-style:italic;color:var(--gold-soft);font-weight:500;}
+.page-section.active .slide-cour .sc-titre{animation:bandeauLigne 780ms var(--e-pose) both;animation-delay:130ms;}
+@media(min-width:901px) and (max-width:1200px){
+  .hero.slide-cour::before{background:linear-gradient(90deg,rgba(21,34,56,.97) 0%,rgba(21,34,56,.92) 44%,rgba(21,34,56,.5) 58%,rgba(21,34,56,0) 68%);}
+  .slide-cour .sc-photo img{object-position:100% 22%;}
+}
+@media(max-width:900px){
+  .hero-slide.slide-cour{justify-content:flex-start;padding-top:0;}
+  .hero-slide.slide-cour .sc-photo{position:relative;inset:auto;width:100%;aspect-ratio:2/1;}
+  .slide-cour .sc-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(21,34,56,0),var(--navy));}
+  .hero.slide-cour::before{display:none;}
+  .slide-cour .hero-grid{padding-top:14px;padding-bottom:30px;}
+  .slide-cour .sc-titre{font-size:25px;}
+}
+@media(max-width:620px){
+  .hero-slide.slide-cour .sc-photo{aspect-ratio:540/640;}
+  .slide-cour .sc-photo img{object-position:50% 30%;}
+  .slide-cour .hero-ctas{flex-wrap:wrap;}
+}
+@media(prefers-reduced-motion:reduce){
+  .page-section.active .slide-cour .sc-titre{animation:none !important;}
+}
